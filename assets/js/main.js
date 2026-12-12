@@ -1,4 +1,4 @@
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/marina@canairaglobal.com";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/info@canairaglobal.com";
 
 const translations = window.SITE_CONTENT || { zh: {}, en: {} };
 
@@ -106,7 +106,12 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json().catch(() => null);
     const succeeded =
       response.ok &&
-      (!result || result.success === true || result.success === "true");
+      result !== null &&
+      (result.success === true || result.success === "true");
+
+    if (!succeeded) {
+      console.warn("FormSubmit response:", response.status, result);
+    }
 
     if (succeeded) {
       formSuccess.classList.add("show");
