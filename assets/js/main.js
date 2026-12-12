@@ -1,5 +1,4 @@
-const FORM_ENDPOINT = "https://api.web3forms.com/submit";
-const FORM_ACCESS_KEY = "5b38f259-3ec7-464b-9171-9a02a2dacf7a";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/marina@canairaglobal.com";
 
 const translations = window.SITE_CONTENT || { zh: {}, en: {} };
 
@@ -87,7 +86,7 @@ form.addEventListener("submit", async (event) => {
   formError.classList.remove("show");
   submitButton.disabled = true;
 
-  if (!FORM_ACCESS_KEY) {
+  if (!FORM_ENDPOINT) {
     formSuccess.classList.add("show");
     form.reset();
     submitButton.disabled = false;
@@ -97,8 +96,6 @@ form.addEventListener("submit", async (event) => {
 
   try {
     const data = new FormData(form);
-    data.append("access_key", FORM_ACCESS_KEY);
-    data.append("from_name", "CANAIRA Website");
 
     const response = await fetch(FORM_ENDPOINT, {
       method: "POST",
@@ -106,7 +103,12 @@ form.addEventListener("submit", async (event) => {
       headers: { Accept: "application/json" }
     });
 
-    if (response.ok) {
+    const result = await response.json().catch(() => null);
+    const succeeded =
+      response.ok &&
+      (!result || result.success === true || result.success === "true");
+
+    if (succeeded) {
       formSuccess.classList.add("show");
       form.reset();
       window.setTimeout(() => formSuccess.classList.remove("show"), 6000);
