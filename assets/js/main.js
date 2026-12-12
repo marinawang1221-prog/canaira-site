@@ -1,3 +1,6 @@
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const FORM_ACCESS_KEY = "8f87d23a-23e4-433d-98f2-4e59a2e871ca";
+
 const translations = window.SITE_CONTENT || { zh: {}, en: {} };
 
 const langToggle = document.getElementById("langToggle");
@@ -6,6 +9,7 @@ const nav = document.getElementById("nav");
 const header = document.querySelector(".site-header");
 const form = document.getElementById("assessForm");
 const formSuccess = document.getElementById("formSuccess");
+const formError = document.getElementById("formError");
 
 function applyLanguage(lang) {
   const dict = translations[lang];
@@ -68,19 +72,52 @@ const revealObserver = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const name = form.querySelector("#name").value.trim();
   const phone = form.querySelector("#phone").value.trim();
+  const submitButton = form.querySelector('button[type="submit"]');
 
   if (!name || !phone) {
     form.querySelector("#name").focus();
     return;
   }
 
-  formSuccess.classList.add("show");
-  form.reset();
-  window.setTimeout(() => formSuccess.classList.remove("show"), 6000);
+  formSuccess.classList.remove("show");
+  formError.classList.remove("show");
+  submitButton.disabled = true;
+
+  if (!FORM_ACCESS_KEY) {
+    formSuccess.classList.add("show");
+    form.reset();
+    submitButton.disabled = false;
+    window.setTimeout(() => formSuccess.classList.remove("show"), 6000);
+    return;
+  }
+
+  try {
+    const data = new FormData(form);
+    data.append("access_key", FORM_ACCESS_KEY);
+    data.append("from_name", "CANAIRA Website");
+
+    const response = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      body: data,
+      headers: { Accept: "application/json" }
+    });
+
+    if (response.ok) {
+      formSuccess.classList.add("show");
+      form.reset();
+      window.setTimeout(() => formSuccess.classList.remove("show"), 6000);
+    } else {
+      formError.classList.add("show");
+    }
+  } catch (error) {
+    formError.classList.add("show");
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 let saved = "zh";

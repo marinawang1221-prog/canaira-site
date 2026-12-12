@@ -263,6 +263,8 @@
       </div>
 
       <form class="assess-form reveal" id="assessForm" novalidate>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <input type="hidden" name="subject" value="网站免费评估 · 新提交">
         <div class="field">
           <label for="name" data-i18n="form_name">您的称呼</label>
           <input id="name" name="name" type="text" data-i18n-ph="form_name_ph" placeholder="请输入称呼" required>
@@ -287,6 +289,7 @@
         </div>
         <button type="submit" class="btn btn-primary btn-block" data-i18n="form_submit">提交评估</button>
         <p class="form-success" id="formSuccess" data-i18n="form_success">已收到，我们会尽快与您联系。</p>
+        <p class="form-error" id="formError" data-i18n="form_error">发送失败，请稍后重试，或直接发邮件至 info@canairaglobal.com。</p>
         <p class="form-privacy" data-i18n="form_privacy">提交即表示同意我们仅将信息用于咨询联系。</p>
       </form>
     </div>
