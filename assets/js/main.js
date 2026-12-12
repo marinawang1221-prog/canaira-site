@@ -1,5 +1,5 @@
 const FORM_ENDPOINT = "https://api.web3forms.com/submit";
-const FORM_ACCESS_KEY = "8f87d23a-23e4-433d-98f2-4e59a2e871ca";
+const FORM_ACCESS_KEY = "5b38f259-3ec7-464b-9171-9a02a2dacf7a";
 
 const translations = window.SITE_CONTENT || { zh: {}, en: {} };
 
